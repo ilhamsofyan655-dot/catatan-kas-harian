@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f766e" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💰</text></svg>" />
+    <title>Catatan Kas Harian</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Keuangan harian</p>
+          <h1>Catatan Kas</h1>
+        </div>
+        <button class="icon-button" id="themeButton" type="button" aria-label="Ganti tema">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+        </button>
+      </header>
+
+      <section class="summary-grid" aria-label="Ringkasan keuangan">
+        <article class="summary-card balance">
+          <span>Saldo</span>
+          <strong id="balance">Rp0</strong>
+        </article>
+        <article class="summary-card income">
+          <span>Pemasukan</span>
+          <strong id="income">Rp0</strong>
+        </article>
+        <article class="summary-card expense">
+          <span>Pengeluaran</span>
+          <strong id="expense">Rp0</strong>
+        </article>
+      </section>
+
+      <section class="panel form-panel">
+        <h2>Tambah transaksi</h2>
+        <form id="transactionForm">
+          <div class="field">
+            <label for="description">Keterangan</label>
+            <input id="description" name="description" type="text" placeholder="Contoh: Jualan makanan" required />
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="amount">Jumlah</label>
+              <input id="amount" name="amount" type="number" min="1" step="1" placeholder="0" required />
+            </div>
+            <div class="field">
+              <label for="date">Tanggal</label>
+              <input id="date" name="date" type="date" required />
+            </div>
+          </div>
+
+          <fieldset class="type-picker">
+            <legend>Jenis transaksi</legend>
+            <label>
+              <input type="radio" name="type" value="income" checked />
+              <span>Pemasukan</span>
+            </label>
+            <label>
+              <input type="radio" name="type" value="expense" />
+              <span>Pengeluaran</span>
+            </label>
+          </fieldset>
+
+          <button class="primary-button" type="submit">Simpan transaksi</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>Riwayat</h2>
+          <button class="text-button" id="clearButton" type="button">Hapus semua</button>
+        </div>
+        <div class="filter-row" aria-label="Filter transaksi">
+          <button class="filter-button active" type="button" data-filter="all">Semua</button>
+          <button class="filter-button" type="button" data-filter="income">Masuk</button>
+          <button class="filter-button" type="button" data-filter="expense">Keluar</button>
+        </div>
+        <div id="transactionList" class="transaction-list"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
